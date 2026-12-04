@@ -1,8 +1,29 @@
 import axios from "axios";
 
+
+// ==========================================
+// API CONFIGURATION
+// ==========================================
+
+const API_URL = (
+    import.meta.env.VITE_API_URL ||
+    "http://localhost:8000/api"
+).trim().replace(/\/+$/, "");
+
+
+const BACKEND_URL = (
+    import.meta.env.VITE_BACKEND_URL ||
+    API_URL.replace(/\/api$/i, "")
+).trim().replace(/\/+$/, "");
+
+
+// ==========================================
+// AXIOS INSTANCE
+// ==========================================
+
 const api = axios.create({
 
-    baseURL: import.meta.env.VITE_API_URL,
+    baseURL: API_URL,
 
     withCredentials: true,
 
@@ -11,17 +32,6 @@ const api = axios.create({
     },
 
 });
-
-
-const API_URL = (
-    import.meta.env.VITE_API_URL ||
-    "http://localhost:8000/api"
-).replace(/\/+$/, "");
-
-const BACKEND_URL = (
-    import.meta.env.VITE_BACKEND_URL ||
-    "http://localhost:8000"
-).replace(/\/+$/, "");
 
 
 // ==========================================
@@ -45,16 +55,24 @@ export async function apiRequest(
         !(options.body instanceof FormData) &&
         !headers.has("Content-Type")
     ) {
+
         headers.set(
             "Content-Type",
             "application/json"
         );
+
     }
 
     const response = await fetch(url, {
+
         ...options,
-        headers
+
+        headers,
+
+        cache: options.cache || "no-store",
+
     });
+
 
     const responseText = await response.text();
 
@@ -72,6 +90,7 @@ export async function apiRequest(
 
     }
 
+
     if (
         !response.ok ||
         result?.success === false
@@ -85,6 +104,7 @@ export async function apiRequest(
 
     }
 
+
     if (
         result &&
         Object.prototype.hasOwnProperty.call(
@@ -92,7 +112,9 @@ export async function apiRequest(
             "data"
         )
     ) {
+
         return result.data;
+
     }
 
     return result;
@@ -107,8 +129,11 @@ export async function apiRequest(
 export function getApi(endpoint, options = {}) {
 
     return apiRequest(endpoint, {
+
         ...options,
-        method: "GET"
+
+        method: "GET",
+
     });
 
 }
@@ -126,7 +151,7 @@ export function postApi(endpoint, data) {
 
         body: data instanceof FormData
             ? data
-            : JSON.stringify(data)
+            : JSON.stringify(data),
 
     });
 
@@ -137,46 +162,82 @@ export function postApi(endpoint, data) {
 // IMAGE URL HANDLER
 // ==========================================
 
-export function getImageUrl(image, fallback = "") {
+export function getImageUrl(
+    image,
+    fallback = ""
+) {
 
     if (
         typeof image !== "string" ||
         !image.trim()
     ) {
+
         return fallback;
+
     }
+
 
     const path = image.trim();
 
-    // Already a complete external image URL
+
+    // ======================================
+    // COMPLETE EXTERNAL IMAGE URL
+    // ======================================
 
     if (/^https?:\/\//i.test(path)) {
+
         return path;
+
     }
 
-    // Prevent unsupported URL schemes
+
+    // ======================================
+    // PREVENT UNSUPPORTED URL SCHEMES
+    // ======================================
 
     if (
         path.startsWith("//") ||
         path.includes("\\") ||
         /^[a-z][a-z0-9+.-]*:/i.test(path)
     ) {
+
         return fallback;
+
     }
+
+
+    // ======================================
+    // NORMALIZE IMAGE PATH
+    // ======================================
 
     const cleanPath = path.replace(/^\/+/, "");
 
-    // Images uploaded through PHP admin
+
+    // ======================================
+    // IMAGES UPLOADED THROUGH PHP ADMIN
+    // ======================================
 
     if (cleanPath.startsWith("uploads/")) {
+
         return `${BACKEND_URL}/${cleanPath}`;
+
     }
 
-    // Existing React public images
+
+    // ======================================
+    // EXISTING REACT PUBLIC IMAGES
+    // ======================================
 
     if (cleanPath.startsWith("images/")) {
+
         return `/${cleanPath}`;
+
     }
+
+
+    // ======================================
+    // OTHER BACKEND IMAGES
+    // ======================================
 
     return `${BACKEND_URL}/${cleanPath}`;
 
@@ -232,11 +293,18 @@ export const websiteApi = {
         getApi("reviews.php"),
 
     getFooter: () =>
-        getApi("footer.php")
+        getApi("footer.php"),
 
 };
 
 
-export { API_URL, BACKEND_URL };
+// ==========================================
+// EXPORTS
+// ==========================================
+
+export {
+    API_URL,
+    BACKEND_URL,
+};
 
 export default api;
