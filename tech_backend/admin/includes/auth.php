@@ -1,8 +1,6 @@
-
 <?php
 
 require_once __DIR__ . '/../../config/app.php';
-
 require_once __DIR__ . '/../../config/database.php';
 
 
@@ -11,15 +9,10 @@ require_once __DIR__ . '/../../config/database.php';
 // ==========================================
 
 header('Cache-Control: no-store, no-cache, must-revalidate');
-
 header('Pragma: no-cache');
-
 header('X-Content-Type-Options: nosniff');
-
 header('X-Frame-Options: DENY');
-
 header('Referrer-Policy: no-referrer');
-
 header('X-Robots-Tag: noindex, nofollow');
 
 
@@ -30,16 +23,42 @@ header('X-Robots-Tag: noindex, nofollow');
 if (session_status() === PHP_SESSION_NONE) {
 
     ini_set('session.use_strict_mode', '1');
-
     ini_set('session.use_only_cookies', '1');
-
     ini_set('session.use_trans_sid', '0');
-
     ini_set('session.gc_maxlifetime', '28800');
 
+    // Production session storage
+
+    if (IS_PRODUCTION) {
+
+        $sessionPath = '/var/lib/php/sessions';
+
+        if (
+            !is_dir($sessionPath) ||
+            !is_writable($sessionPath)
+        ) {
+
+            error_log(
+                'Corelane session directory is unavailable.'
+            );
+
+            http_response_code(503);
+
+            exit('Admin session service unavailable.');
+        }
+
+        ini_set('session.save_handler', 'files');
+
+        session_save_path($sessionPath);
+    }
+
+
+    // Session cookie name
 
     session_name('corelane_admin_session');
 
+
+    // HTTPS configuration
 
     $isHttps = IS_PRODUCTION || (
 
@@ -49,6 +68,8 @@ if (session_status() === PHP_SESSION_NONE) {
 
     );
 
+
+    // Secure session cookies
 
     session_set_cookie_params([
 
@@ -62,13 +83,23 @@ if (session_status() === PHP_SESSION_NONE) {
 
         'httponly' => true,
 
-        'samesite' => 'Strict',
+        'samesite' => 'Lax',
 
     ]);
 
 
-    session_start();
+    // Start and validate session
 
+    if (!session_start()) {
+
+        error_log(
+            'Corelane admin session failed to start.'
+        );
+
+        http_response_code(503);
+
+        exit('Unable to start admin session.');
+    }
 }
 
 
@@ -103,7 +134,6 @@ function adminDatabase(): PDO
         $database = new Database();
 
         $connection = $database->connect();
-
     }
 
     return $connection;
@@ -116,14 +146,17 @@ function adminDatabase(): PDO
 
 function csrfToken(): string
 {
-    if (empty($_SESSION['csrf_token'])) {
+    if (
+
+        empty($_SESSION['csrf_token']) ||
+
+        !is_string($_SESSION['csrf_token'])
+
+    ) {
 
         $_SESSION['csrf_token'] = bin2hex(
-
             random_bytes(32)
-
         );
-
     }
 
     return $_SESSION['csrf_token'];
@@ -160,7 +193,6 @@ function destroyAdminSession(): void
 {
     $_SESSION = [];
 
-
     if (ini_get('session.use_cookies')) {
 
         $params = session_get_cookie_params();
@@ -183,19 +215,16 @@ function destroyAdminSession(): void
 
                 'httponly' => $params['httponly'],
 
-                'samesite' => 'Strict',
+                'samesite' => $params['samesite'],
 
             ]
 
         );
-
     }
-
 
     if (session_status() === PHP_SESSION_ACTIVE) {
 
         session_destroy();
-
     }
 }
 
@@ -209,22 +238,16 @@ function isAdminLoggedIn(): bool
     if (empty($_SESSION['admin_id'])) {
 
         return false;
-
     }
-
 
     $currentTime = time();
 
     $lastActivity = (int) (
-
         $_SESSION['last_activity'] ?? 0
-
     );
 
     $loginTime = (int) (
-
         $_SESSION['login_time'] ?? 0
-
     );
 
 
@@ -243,7 +266,6 @@ function isAdminLoggedIn(): bool
         session_regenerate_id(true);
 
         return false;
-
     }
 
 
@@ -262,9 +284,7 @@ function isAdminLoggedIn(): bool
         session_regenerate_id(true);
 
         return false;
-
     }
-
 
     return true;
 }
@@ -281,14 +301,11 @@ function requireAdmin(): void
         header('Location: /admin/login.php');
 
         exit;
-
     }
-
 
     try {
 
         $db = adminDatabase();
-
 
         $statement = $db->prepare(
 
@@ -304,16 +321,15 @@ function requireAdmin(): void
 
         );
 
-
         $statement->execute([
 
             'id' => $_SESSION['admin_id'],
 
         ]);
 
-
-        $admin = $statement->fetch(PDO::FETCH_ASSOC);
-
+        $admin = $statement->fetch(
+            PDO::FETCH_ASSOC
+        );
 
         if (!$admin) {
 
@@ -322,9 +338,7 @@ function requireAdmin(): void
             header('Location: /admin/login.php');
 
             exit;
-
         }
-
 
         $_SESSION['admin_name'] = $admin['full_name'];
 
@@ -332,14 +346,14 @@ function requireAdmin(): void
 
         $_SESSION['last_activity'] = time();
 
-
     } catch (Throwable $exception) {
 
-        error_log('Corelane admin authentication failed.');
+        error_log(
+            'Corelane admin authentication failed.'
+        );
 
         http_response_code(503);
 
         exit('Admin service temporarily unavailable.');
-
     }
 }
