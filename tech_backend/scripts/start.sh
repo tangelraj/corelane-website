@@ -5,7 +5,6 @@ set -eu
 echo "Starting Corelane backend..."
 
 SOURCE_CERT="/etc/secrets/ca.pem"
-
 TARGET_CERT="/var/www/html/certificates/ca.pem"
 
 if [ "${APP_ENV:-local}" = "production" ]; then
@@ -13,11 +12,8 @@ if [ "${APP_ENV:-local}" = "production" ]; then
     echo "Configuring Aiven SSL certificate..."
 
     if [ ! -f "$SOURCE_CERT" ]; then
-
         echo "ERROR: Aiven SSL certificate not found."
-
         exit 1
-
     fi
 
     mkdir -p /var/www/html/certificates

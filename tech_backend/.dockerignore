@@ -1,22 +1,37 @@
+# Git files
 .git
 .gitignore
+
+# Environment variables
 .env
 .env.*
+
+# Database backups
 *.sql
 *.sql.gz
+backups/
+corelane_db.sql
+
+# SSL certificates
+certificates/
+*.pem
+
+# Logs and temporary files
 *.log
 *.zip
-backups/
-scripts/
+test_database.php
+
+# Duplicate API folder
+api copy/
+
+# Editor settings
 .vscode/
 .idea/
+
+# Docker configuration
 Dockerfile
 .dockerignore
-.git
-.gitignore
-.env
-.env.*
-certificates/
-corelane_db.sql
-api copy/
-*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
