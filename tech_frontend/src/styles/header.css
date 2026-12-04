@@ -1,0 +1,367 @@
+/* =========================================
+   SITE HEADER
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(35, 15, 50, 0.04);
+}
+
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.top-header {
+    background: #faf8fc;
+    border-bottom: 1px solid #f0eaf5;
+}
+
+.top-header-inner {
+    min-height: 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-header-inner:has(.top-header-item) {
+    padding: 5px 0;
+}
+
+.top-header-inner:not(:has(.top-header-item)) {
+    display: none;
+}
+
+.top-header-left,
+.top-header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.top-header-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #77717d;
+    transition: var(--transition);
+}
+
+.top-header-item svg {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+a.top-header-item:hover {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   MAIN HEADER
+========================================= */
+
+.main-header {
+    background: var(--white);
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+}
+
+
+/* =========================================
+   COMPANY LOGO
+========================================= */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand-logo img {
+    width: 170px;
+    height: 58px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.fallback-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--white);
+}
+
+.logo-text h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.logo-text span {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+
+/* =========================================
+   NAVIGATION MENU
+========================================= */
+
+.navigation-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-link {
+    position: relative;
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #39313f;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 0;
+    height: 2px;
+    border-radius: 10px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   HEADER BUTTON
+========================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-quote-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.header-quote-btn:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(118, 40, 181, 0.18);
+}
+
+.header-quote-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.header-quote-btn:hover svg {
+    transform: translate(2px, -2px);
+}
+
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+.mobile-menu-btn {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    padding: 5px;
+}
+
+.mobile-quote-btn {
+    display: none;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        gap: 20px;
+    }
+
+    .navigation-menu {
+        gap: 20px;
+    }
+
+    .nav-link {
+        font-size: 13px;
+    }
+
+    .brand-logo img {
+        width: 145px;
+    }
+
+    .header-quote-btn {
+        padding: 10px 16px;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .top-header {
+        display: none;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .brand-logo img {
+        width: 145px;
+        height: 50px;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .header-quote-btn {
+        display: none;
+    }
+
+    .navigation-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+        padding: 0 20px;
+
+        background: var(--white);
+        border-radius: 0 0 12px 12px;
+
+        box-shadow: 0 12px 25px rgba(35, 15, 50, 0.10);
+
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+
+        transition:
+            max-height 0.35s ease,
+            opacity 0.3s ease,
+            padding 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    .navigation-menu.active {
+        max-height: 500px;
+        padding: 15px 20px 20px;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .nav-link {
+        width: 100%;
+        font-size: 15px;
+        padding: 13px 5px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .mobile-quote-btn {
+        display: inline-flex;
+        margin-top: 18px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo-text h2 {
+        font-size: 15px;
+    }
+
+    .logo-text span {
+        font-size: 9px;
+    }
+}

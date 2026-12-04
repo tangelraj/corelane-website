@@ -1,0 +1,965 @@
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.about-section {
+    position: relative;
+
+    width: 100%;
+
+    background: linear-gradient(
+        135deg,
+        #faf9f4 0%,
+        #ffffff 85%
+    );
+
+    padding: 55px 0 75px;
+
+    overflow: hidden;
+}
+
+.about-section * {
+    box-sizing: border-box;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 1920px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 50% 50%;
+
+    align-items: center;
+}
+
+
+/* =========================================
+   LEFT SIDE CONTENT
+========================================= */
+
+.about-content {
+    position: relative;
+
+    padding: 0 15px 0 5vw;
+
+    z-index: 5;
+}
+
+
+/* =========================================
+   ORANGE ABOUT BADGE
+========================================= */
+
+.about-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 19px;
+
+    background: #df843b;
+
+    color: #ffffff;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    border-radius: 50px;
+
+    margin-bottom: 22px;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.about-title {
+    font-family: var(
+        --heading-font,
+        "Poppins",
+        sans-serif
+    );
+
+    font-size: clamp(30px, 3.8vw, 68px);
+
+    font-weight: 700;
+
+    line-height: 1.15;
+
+    letter-spacing: -1.5px;
+
+    color: #191725;
+
+    margin: 0 0 45px;
+}
+
+
+/* Purple "for" */
+
+.about-title-prefix {
+    color: #8142ce;
+
+    font-style: italic;
+
+    font-weight: 700;
+}
+
+
+/* Orange "Computer Solutions" */
+
+.about-title-highlight {
+    color: #df843b;
+
+    font-style: italic;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   ABOUT DESCRIPTION
+========================================= */
+
+.about-description {
+    max-width: 590px;
+
+    width: 85%;
+
+    font-size: clamp(14px, 1.25vw, 20px);
+
+    font-weight: 400;
+
+    line-height: 1.75;
+
+    color: #666666;
+
+    margin: 0 0 30px;
+}
+
+
+/* =========================================
+   THREE FEATURE COLUMNS
+========================================= */
+
+.about-features {
+    display: grid;
+
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+
+    gap: 25px;
+
+    width: 100%;
+
+    max-width: 740px;
+}
+
+.about-feature-item {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 15px 12px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    border-radius: 15px;
+
+    min-width: 0;
+}
+
+
+/* =========================================
+   FEATURE ICONS
+========================================= */
+
+.about-feature-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    margin-bottom: 18px;
+
+    transition: transform 0.3s ease;
+}
+
+.about-feature-icon.purple {
+    background: #f1edfc;
+
+    color: #8142ce;
+}
+
+.about-feature-icon.orange {
+    background: #fcf2e3;
+
+    color: #df843b;
+}
+
+.about-feature-item:hover
+.about-feature-icon {
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   FEATURE TITLE
+========================================= */
+
+.about-feature-item h3 {
+    font-family: var(
+        --heading-font,
+        "Poppins",
+        sans-serif
+    );
+
+    font-size: clamp(15px, 1.35vw, 22px);
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: #191725;
+
+    margin: 0 0 10px;
+}
+
+
+/* =========================================
+   FEATURE DESCRIPTION
+========================================= */
+
+.about-feature-item p {
+    font-size: clamp(12px, 1vw, 16px);
+
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    color: #777777;
+
+    margin: 0 0 25px;
+}
+
+
+/* =========================================
+   CIRCULAR ARROW BUTTONS
+========================================= */
+
+.about-feature-arrow {
+    width: 35px;
+    height: 35px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    margin-top: auto;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.about-feature-arrow.orange {
+    color: #df843b;
+
+    border: 1px solid #df843b;
+}
+
+.about-feature-arrow.purple {
+    color: #8142ce;
+
+    border: 1px solid #8142ce;
+}
+
+.about-feature-arrow.orange:hover {
+    background: #df843b;
+
+    color: #ffffff;
+}
+
+.about-feature-arrow.purple:hover {
+    background: #8142ce;
+
+    color: #ffffff;
+}
+
+.about-feature-arrow:hover {
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   RIGHT SIDE VISUAL
+========================================= */
+
+.about-visual {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 700px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    isolation: isolate;
+}
+
+
+/* =========================================
+   PURPLE BACKGROUND SHAPE
+========================================= */
+
+.about-purple-shape {
+    position: absolute;
+
+    top: 6%;
+    right: -12%;
+
+    width: 105%;
+    height: 88%;
+
+    background: linear-gradient(
+        135deg,
+        #e5defc,
+        #d5cdf6
+    );
+
+    border-radius: 55% 0 0 45%;
+
+    transform: rotate(-8deg);
+
+    z-index: 0;
+}
+
+
+/* =========================================
+   GOLD DECORATIVE CURVE
+========================================= */
+
+.about-gold-curve {
+    position: absolute;
+
+    top: 3%;
+    right: -12%;
+
+    width: 110%;
+    height: 94%;
+
+    border: 3px solid transparent;
+
+    border-top-color: #dfb65d;
+
+    border-left-color: #dfb65d;
+
+    border-radius: 50%;
+
+    transform: rotate(-22deg);
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   PURPLE DECORATIVE CURVE
+========================================= */
+
+.about-purple-curve {
+    position: absolute;
+
+    bottom: 1%;
+    right: -10%;
+
+    width: 105%;
+    height: 90%;
+
+    border: 3px solid transparent;
+
+    border-bottom-color: #a78be6;
+
+    border-radius: 50%;
+
+    transform: rotate(12deg);
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   COMPUTER SETUP IMAGE
+========================================= */
+
+.about-image-wrapper {
+    position: relative;
+
+    width: 700px;
+
+    height: 700px;
+
+    overflow: hidden;
+
+    border-radius: 55% 0 0 48%;
+
+    z-index: 2;
+}
+
+.about-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center right;
+
+    transition: transform 0.6s ease;
+}
+
+.about-image-wrapper:hover
+.about-image {
+    transform: scale(1.025);
+}
+
+
+/* =========================================
+   FLOATING WHITE CARDS
+========================================= */
+
+.about-floating-card {
+    position: absolute;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    width: 225px;
+
+    padding: 13px 16px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 10px 25px rgba(40, 25, 60, 0.08);
+
+    z-index: 5;
+}
+
+
+/* Reliable Solutions Card */
+
+.reliable-card {
+    top: 17%;
+
+    left: 20%;
+}
+
+
+/* Quality Products Card */
+
+.quality-card {
+    right: 5%;
+
+    bottom: 7%;
+}
+
+
+/* =========================================
+   FLOATING CARD ICONS
+========================================= */
+
+.about-floating-icon {
+    width: 45px;
+    height: 45px;
+
+    min-width: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+}
+
+.about-floating-icon.orange {
+    background: #dfa04c;
+
+    color: #ffffff;
+}
+
+.about-floating-icon.purple {
+    background: #f1edfc;
+
+    color: #8142ce;
+}
+
+
+/* =========================================
+   FLOATING CARD TEXT
+========================================= */
+
+.about-floating-text h4 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: #191725;
+
+    margin: 0 0 4px;
+}
+
+.about-floating-text p {
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    color: #777777;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   DECORATIVE DOTS
+========================================= */
+
+.about-dots {
+    position: absolute;
+
+    left: 4%;
+    bottom: 3%;
+
+    width: 95px;
+    height: 105px;
+
+    background-image: radial-gradient(
+        #b49ce8 2px,
+        transparent 2px
+    );
+
+    background-size: 18px 18px;
+
+    opacity: 0.8;
+
+    z-index: 4;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1440px) {
+
+    .about-section {
+        padding: 40px 0 60px;
+    }
+
+    .about-content {
+        padding-left: 4.8vw;
+    }
+
+    .about-title {
+        font-size: clamp(32px, 3.8vw, 55px);
+
+        margin-bottom: 35px;
+    }
+
+    .about-description {
+        font-size: 16px;
+
+        margin-bottom: 20px;
+    }
+
+    .about-features {
+        gap: 15px;
+    }
+
+    .about-feature-item {
+        padding: 12px 8px;
+    }
+
+    .about-feature-item h3 {
+        font-size: 18px;
+    }
+
+    .about-feature-item p {
+        font-size: 13px;
+    }
+
+    .about-feature-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .about-visual {
+        min-height: 600px;
+    }
+
+    .about-image-wrapper {
+        height: 600px;
+    }
+
+    .about-floating-card {
+        width: 195px;
+
+        padding: 10px 12px;
+
+        gap: 10px;
+    }
+
+    .about-floating-text h4 {
+        font-size: 14px;
+    }
+
+    .about-floating-text p {
+        font-size: 11px;
+    }
+
+    .about-floating-icon {
+        width: 38px;
+        height: 38px;
+
+        min-width: 38px;
+    }
+}
+
+
+/* =========================================
+   SMALL LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .about-title {
+        font-size: 38px;
+
+        letter-spacing: -1px;
+
+        margin-bottom: 28px;
+    }
+
+    .about-description {
+        width: 95%;
+
+        font-size: 14px;
+    }
+
+    .about-badge {
+        padding: 11px 16px;
+
+        font-size: 10px;
+    }
+
+    .about-feature-item h3 {
+        font-size: 15px;
+    }
+
+    .about-feature-item p {
+        font-size: 12px;
+    }
+
+    .about-features {
+        gap: 10px;
+    }
+
+    .about-visual {
+        min-height: 510px;
+    }
+
+    .about-image-wrapper {
+        height: 510px;
+    }
+
+    .about-floating-card {
+        width: 175px;
+    }
+
+    .about-floating-text h4 {
+        font-size: 13px;
+    }
+
+    .about-floating-text p {
+        font-size: 10px;
+    }
+
+    .about-dots {
+        width: 70px;
+        height: 85px;
+
+        background-size: 14px 14px;
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .about-container {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .about-content {
+        padding: 0 5%;
+    }
+
+    .about-title {
+        font-size: 45px;
+    }
+
+    .about-description {
+        width: 100%;
+
+        max-width: 700px;
+
+        font-size: 15px;
+    }
+
+    .about-features {
+        max-width: 100%;
+
+        gap: 20px;
+    }
+
+    .about-feature-item h3 {
+        font-size: 18px;
+    }
+
+    .about-feature-item p {
+        font-size: 14px;
+    }
+
+    .about-visual {
+        width: 90%;
+
+        margin-left: auto;
+
+        min-height: 500px;
+    }
+
+    .about-image-wrapper {
+        height: 500px;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .about-section {
+        padding: 35px 0 45px;
+    }
+
+    .about-content {
+        padding: 0 5%;
+    }
+
+    .about-title {
+        font-size: 32px;
+
+        line-height: 1.2;
+
+        margin-bottom: 22px;
+    }
+
+    .about-badge {
+        font-size: 9px;
+
+        padding: 10px 15px;
+
+        margin-bottom: 18px;
+    }
+
+    .about-description {
+        font-size: 14px;
+
+        line-height: 1.75;
+    }
+
+    .about-features {
+        grid-template-columns: repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+        gap: 8px;
+    }
+
+    .about-feature-item {
+        padding: 10px 4px;
+    }
+
+    .about-feature-icon {
+        width: 38px;
+        height: 38px;
+
+        margin-bottom: 12px;
+    }
+
+    .about-feature-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .about-feature-item h3 {
+        font-size: 13px;
+
+        line-height: 1.4;
+
+        overflow-wrap: anywhere;
+    }
+
+    .about-feature-item p {
+        font-size: 11px;
+
+        line-height: 1.6;
+    }
+
+    .about-feature-arrow {
+        width: 28px;
+        height: 28px;
+    }
+
+    .about-feature-arrow svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .about-visual {
+        width: 100%;
+
+        min-height: 350px;
+    }
+
+    .about-image-wrapper {
+        height: 350px;
+    }
+
+    .about-floating-card {
+        width: 150px;
+
+        gap: 7px;
+
+        padding: 8px;
+
+        border-radius: 10px;
+    }
+
+    .about-floating-icon {
+        width: 30px;
+        height: 30px;
+
+        min-width: 30px;
+    }
+
+    .about-floating-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .about-floating-text h4 {
+        font-size: 11px;
+    }
+
+    .about-floating-text p {
+        font-size: 9px;
+    }
+
+    .reliable-card {
+        top: 10%;
+        left: 18%;
+    }
+
+    .quality-card {
+        bottom: 5%;
+        right: 4%;
+    }
+
+    .about-dots {
+        width: 55px;
+        height: 65px;
+
+        background-size: 11px 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-section * {
+        transition: none;
+    }
+}
+
+/* =========================================
+   DYNAMIC ABOUT SECTION
+========================================= */
+
+.about-image-placeholder {
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1ecfa;
+    color: #68188b;
+    border-radius: 20px;
+}
+
+.about-feature-item {
+    min-width: 0;
+}
+
+.about-feature-item h3,
+.about-feature-item p,
+.about-floating-text h4,
+.about-floating-text p,
+.about-description {
+    overflow-wrap: anywhere;
+}

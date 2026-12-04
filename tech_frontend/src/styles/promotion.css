@@ -1,0 +1,518 @@
+/* =========================================
+   PROMOTIONAL BANNER SECTION
+========================================= */
+
+.promotion-section {
+    position: relative;
+
+    width: 100%;
+
+    padding: 20px 0 35px;
+
+    background: #ffffff;
+}
+
+.promotion-section * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BACKGROUND IMAGE CONTAINER
+========================================= */
+
+.promotion-container {
+    position: relative;
+
+    width: 98%;
+    max-width: 1800px;
+
+    min-height: 550px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    border-radius: 42px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    box-shadow:
+        0 12px 30px rgba(40, 20, 60, 0.08);
+}
+
+
+/* =========================================
+   PURPLE BACKGROUND OVERLAY
+========================================= */
+
+.promotion-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(43, 20, 75, 0.42) 0%,
+        rgba(53, 28, 82, 0.24) 35%,
+        rgba(53, 28, 82, 0.05) 60%,
+        transparent 80%
+    );
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   LEFT SIDE CONTENT
+========================================= */
+
+.promotion-content {
+    position: relative;
+
+    width: 60%;
+
+    padding: 60px 0 60px 5.3%;
+
+    z-index: 1;
+}
+
+
+/* =========================================
+   SMALL HEADING
+========================================= */
+
+.promotion-badge {
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    color: #ffffff;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.promotion-title {
+    font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+    font-size: clamp(38px, 4.5vw, 76px);
+
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    letter-spacing: -1.8px;
+
+    color: #ffffff;
+
+    margin: 0 0 25px;
+}
+
+
+/* LAVENDER ITALIC TEXT */
+
+.promotion-title em {
+    font-style: italic;
+
+    font-weight: 500;
+
+    color: #e4d5f8;
+}
+
+
+/* GOLD FULL STOP */
+
+.promotion-dot {
+    color: #e3b35b;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.promotion-description {
+    max-width: 490px;
+
+    font-size: 17px;
+
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, 0.92);
+
+    margin: 0 0 40px;
+}
+
+
+/* =========================================
+   BUTTON AND EXTRA TEXT
+========================================= */
+
+.promotion-actions {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 22px;
+}
+
+
+/* =========================================
+   GET IN TOUCH BUTTON
+========================================= */
+
+.promotion-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    padding: 18px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #8244df,
+        #7135d3
+    );
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    text-decoration: none;
+
+    border-radius: 50px;
+
+    white-space: nowrap;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* BUTTON HOVER */
+
+.promotion-button:hover {
+    background: linear-gradient(
+        135deg,
+        #9458ef,
+        #6327c7
+    );
+
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(98, 40, 190, 0.3);
+}
+
+.promotion-button svg {
+    transition: transform 0.3s ease;
+}
+
+.promotion-button:hover svg {
+    transform: translateX(4px);
+}
+
+.promotion-button:focus-visible {
+    outline: 2px solid #ffffff;
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   PRODUCTS ACCESSORIES SERVICE TEXT
+========================================= */
+
+.promotion-extra-text {
+    font-size: 13px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1440px) {
+
+    .promotion-container {
+        min-height: 480px;
+
+        border-radius: 36px;
+    }
+
+    .promotion-title {
+        font-size: 64px;
+    }
+
+    .promotion-badge {
+        font-size: 11px;
+
+        margin-bottom: 22px;
+    }
+
+    .promotion-description {
+        max-width: 440px;
+
+        font-size: 16px;
+
+        margin-bottom: 35px;
+    }
+
+    .promotion-button {
+        padding: 16px 28px;
+
+        font-size: 14px;
+    }
+
+    .promotion-extra-text {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   SMALL LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .promotion-container {
+        min-height: 420px;
+
+        border-radius: 30px;
+    }
+
+    .promotion-title {
+        font-size: 50px;
+    }
+
+    .promotion-content {
+        width: 65%;
+    }
+
+    .promotion-description {
+        max-width: 360px;
+
+        font-size: 14px;
+    }
+
+    .promotion-actions {
+        gap: 15px;
+    }
+
+    .promotion-extra-text {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .promotion-container {
+        width: 96%;
+
+        min-height: 400px;
+
+        background-position: 60% center;
+    }
+
+    .promotion-content {
+        width: 75%;
+
+        padding-left: 5%;
+    }
+
+    .promotion-title {
+        font-size: 46px;
+    }
+
+    .promotion-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(40, 15, 65, 0.65),
+            rgba(40, 15, 65, 0.15)
+        );
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .promotion-section {
+        padding: 12px 0 25px;
+    }
+
+    .promotion-container {
+        width: 94%;
+
+        min-height: 420px;
+
+        border-radius: 22px;
+
+        background-position: 65% center;
+
+        align-items: flex-end;
+    }
+
+    .promotion-overlay {
+        background: linear-gradient(
+            0deg,
+            rgba(35, 12, 55, 0.88) 0%,
+            rgba(35, 12, 55, 0.45) 55%,
+            rgba(35, 12, 55, 0.05) 100%
+        );
+    }
+
+    .promotion-content {
+        width: 100%;
+
+        padding: 35px 22px;
+    }
+
+    .promotion-badge {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 15px;
+    }
+
+    .promotion-title {
+        font-size: 38px;
+
+        letter-spacing: -0.8px;
+
+        margin-bottom: 18px;
+    }
+
+    .promotion-description {
+        max-width: 100%;
+
+        font-size: 13px;
+
+        line-height: 1.7;
+
+        margin-bottom: 25px;
+    }
+
+    .promotion-actions {
+        gap: 12px;
+    }
+
+    .promotion-button {
+        padding: 13px 20px;
+
+        font-size: 12px;
+
+        gap: 10px;
+    }
+
+    .promotion-button svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .promotion-extra-text {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .promotion-button,
+    .promotion-button svg {
+        transition: none;
+    }
+
+    .promotion-button:hover,
+    .promotion-button:hover svg {
+        transform: none;
+    }
+}
+
+/* =========================================
+   DYNAMIC PROMOTION SECTION
+========================================= */
+
+.promotion-container {
+    background-color: #281035;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.promotion-content {
+    min-width: 0;
+}
+
+.promotion-title,
+.promotion-description,
+.promotion-extra-text,
+.promotion-badge {
+    overflow-wrap: anywhere;
+}
+
+.promotion-actions {
+    flex-wrap: wrap;
+}
+
+.promotion-button svg {
+    flex-shrink: 0;
+}

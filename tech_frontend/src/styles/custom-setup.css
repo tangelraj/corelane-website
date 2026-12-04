@@ -1,0 +1,863 @@
+/* =========================================
+   WHY CHOOSE US SECTION
+========================================= */
+
+.custom-setup-section {
+    position: relative;
+    width: 100%;
+
+    padding: 45px 0 60px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+}
+
+.custom-setup-section * {
+    box-sizing: border-box;
+}
+
+.custom-setup-container {
+    width: 90%;
+    max-width: 1600px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.custom-setup-heading {
+    padding-left: 25px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   ORANGE BADGE
+========================================= */
+
+.custom-setup-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 17px;
+
+    background: linear-gradient(
+        135deg,
+        #e99a49,
+        #d97c30
+    );
+
+    color: #ffffff;
+
+    border-radius: 50px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.custom-setup-title {
+    font-family: var(
+        --heading-font,
+        "Poppins",
+        sans-serif
+    );
+
+    font-size: clamp(36px, 4vw, 65px);
+
+    font-weight: 700;
+
+    line-height: 1.08;
+
+    letter-spacing: -1.8px;
+
+    color: #202020;
+
+    margin: 0;
+}
+
+
+/* PURPLE ITALIC TEXT */
+
+.custom-setup-title em {
+    color: #7942d3;
+
+    font-style: italic;
+
+    font-weight: 700;
+}
+
+
+/* GOLD FULL STOP */
+
+.custom-setup-dot {
+    color: #dca442;
+}
+
+
+/* =========================================
+   TWO COLUMN LAYOUT
+========================================= */
+
+.custom-setup-grid {
+    display: grid;
+
+    grid-template-columns: 53% 47%;
+
+    align-items: center;
+
+    gap: 0;
+}
+
+
+/* =========================================
+   LEFT SIDE IMAGE
+========================================= */
+
+.custom-setup-visual {
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 35px 0 0;
+}
+
+.custom-setup-image {
+    display: block;
+
+    width: 100%;
+    max-width: 780px;
+
+    height: auto;
+
+    object-fit: contain;
+
+    background: transparent;
+
+    transition: transform 0.5s ease;
+}
+
+.custom-setup-visual:hover
+.custom-setup-image {
+    transform: scale(1.025);
+}
+
+
+/* =========================================
+   RIGHT SIDE TIMELINE
+========================================= */
+
+.custom-setup-items {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+
+    padding-left: 45px;
+}
+
+
+/* VERTICAL ORANGE AND PURPLE LINE */
+
+.custom-setup-items::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 6%;
+    bottom: 6%;
+
+    width: 1.5px;
+
+    background: linear-gradient(
+        to bottom,
+        #d99036 0%,
+        #7932b6 33%,
+        #d99036 66%,
+        #7932b6 100%
+    );
+}
+
+
+/* =========================================
+   TIMELINE ROW
+========================================= */
+
+.custom-setup-row {
+    position: relative;
+
+    width: 100%;
+}
+
+.custom-setup-row.orange {
+    --card-accent: #db913c;
+    --card-icon-bg: #f9eddd;
+    --card-arrow-bg: #faf4e9;
+}
+
+.custom-setup-row.purple {
+    --card-accent: #7225b5;
+    --card-icon-bg: #eee4fa;
+    --card-arrow-bg: #f0e7fa;
+}
+
+
+/* =========================================
+   TIMELINE CIRCULAR POINT
+========================================= */
+
+.custom-setup-point {
+    position: absolute;
+
+    left: -44.25px;
+    top: 50%;
+
+    width: 17px;
+    height: 17px;
+
+    border: 1.5px solid var(--card-accent);
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 3;
+}
+
+
+/* =========================================
+   WHITE INFORMATION CARD
+========================================= */
+
+.custom-setup-card {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    width: 100%;
+
+    min-height: 115px;
+
+    padding: 22px 25px;
+
+    background: #ffffff;
+
+    border: 1px solid #f0efed;
+
+    border-radius: 22px;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.07),
+        0 0 7px rgba(0, 0, 0, 0.025);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* LEFT SIDE CARD CONNECTOR */
+
+.custom-setup-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: -11px;
+    top: 50%;
+
+    width: 22px;
+    height: 22px;
+
+    background: #ffffff;
+
+    border-left: 1px solid #f0efed;
+    border-bottom: 1px solid #f0efed;
+
+    border-radius: 0 0 0 5px;
+
+    transform:
+        translateY(-50%)
+        rotate(45deg);
+
+    box-shadow:
+        -4px 4px 7px rgba(0, 0, 0, 0.025);
+}
+
+
+/* CARD HOVER */
+
+.custom-setup-card:hover {
+    transform: translateX(5px);
+
+    box-shadow:
+        0 8px 24px rgba(60, 25, 90, 0.1);
+}
+
+
+/* =========================================
+   CARD ICON
+========================================= */
+
+.custom-setup-icon {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    min-width: 65px;
+
+    background: var(--card-icon-bg);
+
+    color: var(--card-accent);
+
+    border-radius: 17px;
+
+    z-index: 1;
+}
+
+.custom-setup-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+
+/* SPECIAL LIGHTNING ICON */
+
+.custom-setup-row:last-child
+.custom-setup-icon svg {
+    width: 43px;
+    height: 43px;
+
+    padding: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #9b43d2,
+        #53118b
+    );
+
+    color: #ffffff;
+
+    fill: #ffffff;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   CARD TEXT
+========================================= */
+
+.custom-setup-card-content {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+
+    z-index: 1;
+}
+
+.custom-setup-card-content h3 {
+    font-family: var(
+        --heading-font,
+        "Poppins",
+        sans-serif
+    );
+
+    font-size: 21px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: #242424;
+
+    margin: 0 0 7px;
+}
+
+.custom-setup-card-content p {
+    font-size: 13px;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    color: #777777;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   CIRCULAR ARROW BUTTON
+========================================= */
+
+.custom-setup-arrow {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    min-width: 36px;
+
+    background: var(--card-arrow-bg);
+
+    color: var(--card-accent);
+
+    border-radius: 50%;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.custom-setup-card:hover
+.custom-setup-arrow {
+    background: var(--card-accent);
+
+    color: #ffffff;
+
+    transform: translateX(3px);
+}
+
+.custom-setup-card:focus-visible {
+    outline: 2px solid var(--card-accent);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1440px) {
+
+    .custom-setup-section {
+        padding: 40px 0 50px;
+    }
+
+    .custom-setup-title {
+        font-size: 52px;
+    }
+
+    .custom-setup-image {
+        max-width: 650px;
+    }
+
+    .custom-setup-items {
+        gap: 25px;
+    }
+
+    .custom-setup-card {
+        min-height: 100px;
+
+        padding: 18px 20px;
+
+        gap: 18px;
+    }
+
+    .custom-setup-icon {
+        width: 58px;
+        height: 58px;
+
+        min-width: 58px;
+    }
+
+    .custom-setup-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .custom-setup-card-content h3 {
+        font-size: 18px;
+    }
+
+    .custom-setup-card-content p {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   SMALL LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .custom-setup-container {
+        width: 94%;
+    }
+
+    .custom-setup-title {
+        font-size: 43px;
+    }
+
+    .custom-setup-visual {
+        padding-right: 25px;
+    }
+
+    .custom-setup-items {
+        padding-left: 35px;
+
+        gap: 20px;
+    }
+
+    .custom-setup-point {
+        left: -34.25px;
+
+        width: 14px;
+        height: 14px;
+    }
+
+    .custom-setup-card {
+        min-height: 90px;
+
+        padding: 15px;
+
+        gap: 12px;
+
+        border-radius: 18px;
+    }
+
+    .custom-setup-icon {
+        width: 48px;
+        height: 48px;
+
+        min-width: 48px;
+
+        border-radius: 12px;
+    }
+
+    .custom-setup-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .custom-setup-card-content h3 {
+        font-size: 16px;
+    }
+
+    .custom-setup-card-content p {
+        font-size: 11px;
+    }
+
+    .custom-setup-arrow {
+        width: 30px;
+        height: 30px;
+
+        min-width: 30px;
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .custom-setup-grid {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .custom-setup-heading {
+        padding-left: 0;
+    }
+
+    .custom-setup-visual {
+        padding: 0;
+    }
+
+    .custom-setup-image {
+        width: 90%;
+        max-width: 600px;
+    }
+
+    .custom-setup-items {
+        margin-left: 15px;
+    }
+
+    .custom-setup-card-content h3 {
+        font-size: 18px;
+    }
+
+    .custom-setup-card-content p {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .custom-setup-section {
+        padding: 30px 0 40px;
+    }
+
+    .custom-setup-container {
+        width: 92%;
+    }
+
+    .custom-setup-badge {
+        padding: 10px 15px;
+
+        font-size: 9px;
+
+        margin-bottom: 15px;
+    }
+
+    .custom-setup-title {
+        font-size: 34px;
+
+        letter-spacing: -0.8px;
+    }
+
+    .custom-setup-heading {
+        margin-bottom: 20px;
+    }
+
+    .custom-setup-image {
+        width: 100%;
+
+        max-width: 450px;
+    }
+
+    .custom-setup-items {
+        padding-left: 24px;
+
+        margin-left: 7px;
+
+        gap: 16px;
+    }
+
+    .custom-setup-point {
+        left: -23.25px;
+
+        width: 11px;
+        height: 11px;
+    }
+
+    .custom-setup-card {
+        min-height: 85px;
+
+        padding: 13px 10px;
+
+        gap: 10px;
+
+        border-radius: 14px;
+    }
+
+    .custom-setup-card::before {
+        width: 14px;
+        height: 14px;
+
+        left: -7px;
+    }
+
+    .custom-setup-icon {
+        width: 40px;
+        height: 40px;
+
+        min-width: 40px;
+
+        border-radius: 10px;
+    }
+
+    .custom-setup-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .custom-setup-row:last-child
+    .custom-setup-icon svg {
+        width: 30px;
+        height: 30px;
+
+        padding: 5px;
+    }
+
+    .custom-setup-card-content h3 {
+        font-size: 14px;
+
+        margin-bottom: 5px;
+    }
+
+    .custom-setup-card-content p {
+        font-size: 11px;
+    }
+
+    .custom-setup-arrow {
+        width: 25px;
+        height: 25px;
+
+        min-width: 25px;
+    }
+
+    .custom-setup-arrow svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .custom-setup-section * {
+        transition: none;
+    }
+
+    .custom-setup-card:hover,
+    .custom-setup-card:hover .custom-setup-arrow,
+    .custom-setup-visual:hover .custom-setup-image {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   DYNAMIC WHY CHOOSE US SECTION
+========================================= */
+
+
+/* Optional section description */
+
+.custom-setup-description {
+    max-width: 720px;
+    margin: 18px auto 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #666666;
+    text-align: center;
+}
+
+
+/* Dynamic icon colors */
+
+.custom-setup-row .custom-setup-icon {
+    color: var(--setup-icon-color, #68188b);
+
+    background-color:
+        var(--setup-icon-background, #f1e4f8);
+
+    flex-shrink: 0;
+}
+
+
+/* Dynamic timeline point */
+
+.custom-setup-row .custom-setup-point {
+    background-color:
+        var(--setup-icon-color, #68188b);
+}
+
+
+/* Dynamic arrow color */
+
+.custom-setup-row .custom-setup-arrow {
+    color: var(--setup-icon-color, #68188b);
+
+    flex-shrink: 0;
+}
+
+
+/* Image fallback */
+
+.custom-setup-image-placeholder {
+    width: 100%;
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1e4f8;
+    color: #68188b;
+
+    border-radius: 20px;
+}
+
+
+/* Dynamic content wrapping */
+
+.custom-setup-card {
+    min-width: 0;
+}
+
+.custom-setup-card-content {
+    min-width: 0;
+}
+
+.custom-setup-card-content h3,
+.custom-setup-card-content p,
+.custom-setup-description,
+.custom-setup-title {
+    overflow-wrap: anywhere;
+}
+
+
+/* Mobile responsive */
+
+@media (max-width: 576px) {
+
+    .custom-setup-image-placeholder {
+        min-height: 220px;
+    }
+
+    .custom-setup-description {
+        font-size: 14px;
+    }
+
+}

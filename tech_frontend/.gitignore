@@ -1,0 +1,29 @@
+# React
+node_modules/
+dist/
+.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# PHP
+vendor/
+*.log
+
+# Database backups
+*.sql
+*.sql.gz
+backups/
+
+# Customer uploads
+tech_backend/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db

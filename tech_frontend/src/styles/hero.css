@@ -1,0 +1,471 @@
+/* =========================================
+   HERO BACKGROUND
+========================================= */
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 740px;
+
+    background-color: #faf7ef;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    padding: 70px 0 100px;
+}
+
+
+/* =========================================
+   HERO CONTAINER
+========================================= */
+
+.hero-container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: left;
+
+    position: relative;
+    z-index: 5;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 680px;
+    position: relative;
+    z-index: 5;
+}
+
+
+/* =========================================
+   HERO BADGE
+========================================= */
+
+.hero-badge {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #7839bf;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+   HERO HEADING
+========================================= */
+
+.hero-title {
+    font-family: var(--heading-font);
+    font-size: clamp(42px, 4.3vw, 78px);
+    font-weight: 700;
+    line-height: 1.13;
+    letter-spacing: -2px;
+    color: #202020;
+    margin-bottom: 40px;
+}
+
+.hero-title span {
+    color: #df843b;
+}
+
+
+/* =========================================
+   HERO DESCRIPTION
+========================================= */
+
+.hero-description-line {
+    width: 80px;
+    height: 2px;
+    background: #dfb45d;
+    margin-bottom: 5px;
+}
+
+.hero-description {
+    max-width: 610px;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #444444;
+    margin-bottom: 32px;
+}
+
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.hero-primary-btn,
+.hero-secondary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 16px 30px;
+
+    border-radius: 50px;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Orange Button */
+
+.hero-primary-btn {
+    background: #df843b;
+    border: 1px solid #df843b;
+    color: #ffffff;
+}
+
+.hero-primary-btn:hover {
+    background: #c66d28;
+    border-color: #c66d28;
+    transform: translateY(-3px);
+}
+
+
+/* White Button */
+
+.hero-secondary-btn {
+    background: #ffffff;
+    border: 1px solid #dedede;
+    color: #202020;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.hero-secondary-btn:hover {
+    background: #7628b5;
+    color: #ffffff;
+    border-color: #7628b5;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   WARRANTY SECTION
+========================================= */
+
+.hero-warranty {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.warranty-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #ad42e5,
+        #7424ad
+    );
+
+    color: #ffffff;
+    border-radius: 50%;
+}
+
+.warranty-content h3 {
+    color: #64218d;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.warranty-content p {
+    color: #777777;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   DECORATIVE SHAPES
+========================================= */
+
+.hero-shape-top {
+    position: absolute;
+    top: -135px;
+    left: -90px;
+
+    width: 220px;
+    height: 170px;
+
+    background: linear-gradient(
+        135deg,
+        #b578e4,
+        #7628b5
+    );
+
+    border-radius: 50%;
+    transform: rotate(-30deg);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-shape-bottom-left {
+    position: absolute;
+    left: -150px;
+    bottom: -175px;
+
+    width: 350px;
+    height: 300px;
+
+    background: linear-gradient(
+        135deg,
+        #c99bec,
+        #7529b5
+    );
+
+    border-radius: 50%;
+    transform: rotate(35deg);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-shape-bottom-right {
+    position: absolute;
+    right: -140px;
+    bottom: -160px;
+
+    width: 280px;
+    height: 270px;
+
+    background: linear-gradient(
+        135deg,
+        #ffc06c,
+        #e18a35
+    );
+
+    border-radius: 50%;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-gold-line {
+    position: absolute;
+    left: -170px;
+    bottom: -200px;
+
+    width: 470px;
+    height: 390px;
+
+    border: 2px solid #dfb45d;
+    border-radius: 50%;
+
+    transform: rotate(35deg);
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1440px) {
+
+    .hero-section {
+        min-height: 620px;
+        padding: 60px 0 90px;
+    }
+
+    .hero-content {
+        max-width: 570px;
+    }
+
+    .hero-title {
+        font-size: 60px;
+        margin-bottom: 30px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+        max-width: 500px;
+    }
+
+    .hero-primary-btn,
+    .hero-secondary-btn {
+        padding: 14px 24px;
+        font-size: 15px;
+    }
+
+    .warranty-content h3 {
+        font-size: 22px;
+    }
+
+    .warranty-content p {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .hero-section {
+        min-height: 580px;
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        max-width: 480px;
+    }
+
+    .hero-title {
+        font-size: 49px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-badge {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        min-height: 760px;
+
+        background-size: auto 380px;
+        background-position: 70% bottom;
+        background-color: #faf7ef;
+
+        align-items: flex-start;
+
+        padding: 45px 0 360px;
+    }
+
+    .hero-container {
+        width: 90%;
+        justify-content: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 45px;
+        letter-spacing: -1px;
+        margin-bottom: 22px;
+    }
+
+    .hero-badge {
+        font-size: 11px;
+        margin-bottom: 18px;
+    }
+
+    .hero-description-line {
+        margin: 0 auto 12px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        margin: 0 auto 25px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-warranty {
+        justify-content: center;
+        text-align: left;
+    }
+
+    .warranty-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+    }
+
+    .warranty-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .warranty-content h3 {
+        font-size: 18px;
+    }
+
+    .warranty-content p {
+        font-size: 13px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-primary-btn,
+    .hero-secondary-btn {
+        padding: 12px 17px;
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .warranty-content h3 {
+        font-size: 16px;
+    }
+
+    .hero-shape-bottom-left {
+        width: 250px;
+        height: 250px;
+    }
+}

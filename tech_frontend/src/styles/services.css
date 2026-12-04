@@ -1,0 +1,673 @@
+/* =========================================
+   COMPUTER REPAIR SECTION
+========================================= */
+
+.repair-services-section {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    padding: 30px 0 65px;
+}
+
+.repair-services-container {
+    position: relative;
+    width: 88%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   COMPUTER REPAIR BACKGROUND
+========================================= */
+
+.repair-background {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 2.68 / 1;
+
+    background-color: #eeeeee;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    border-radius: 35px;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ORANGE BADGE
+========================================= */
+
+.repair-image-badge {
+    position: absolute;
+
+    top: 30px;
+    left: 55px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 25px;
+
+    background: #df843b;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    border-radius: 50px;
+
+    box-shadow: 0 5px 15px rgba(223, 132, 59, 0.25);
+}
+
+
+/* =========================================
+   BOTTOM CONTENT LAYOUT
+========================================= */
+
+.repair-bottom-content {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 38% 62%;
+
+    align-items: start;
+}
+
+
+/* =========================================
+   FLOATING LEFT CARD
+========================================= */
+
+.repair-card-wrapper {
+    position: relative;
+
+    margin-top: -145px;
+    margin-left: 35px;
+    margin-right: 25px;
+
+    z-index: 5;
+}
+
+
+/* Orange Decorative Shape */
+
+.repair-orange-decoration {
+    position: absolute;
+
+    top: 10px;
+    left: -20px;
+
+    width: 100px;
+    height: 230px;
+
+    background: #df843b;
+
+    border-radius: 35px;
+
+    transform: rotate(-8deg);
+
+    z-index: -1;
+}
+
+
+/* White Content Card */
+
+.repair-content-card {
+    position: relative;
+
+    width: 100%;
+
+    padding: 60px 45px;
+
+    background: #ffffff;
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 45px rgba(0, 0, 0, 0.16);
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   CARD HEADING
+========================================= */
+
+.repair-title {
+    font-family: var(--body-font);
+
+    font-size: clamp(24px, 2.35vw, 40px);
+    font-weight: 600;
+
+    line-height: 1.25;
+    letter-spacing: -1px;
+
+    color: #202020;
+
+    margin-bottom: 18px;
+}
+
+.repair-title span {
+    color: #8142ce;
+
+    font-style: italic;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   CARD DESCRIPTION
+========================================= */
+
+.repair-description {
+    font-size: clamp(14px, 1.25vw, 20px);
+    font-weight: 400;
+
+    line-height: 1.55;
+
+    color: #555555;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   PURPLE ENQUIRY BUTTON
+========================================= */
+
+.repair-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 15px 25px;
+
+    background: linear-gradient(
+        90deg,
+        #67129e,
+        #8124bb
+    );
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    border-radius: 50px;
+
+    transition: all 0.3s ease;
+}
+
+.repair-button:hover {
+    background: #531080;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(118, 40, 181, 0.20);
+}
+
+.repair-button svg {
+    transition: transform 0.3s ease;
+}
+
+.repair-button:hover svg {
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   RIGHT SIDE SERVICES GRID
+========================================= */
+
+.repair-services-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    padding-top: 28px;
+
+    margin-left: 10px;
+}
+
+
+/* =========================================
+   INDIVIDUAL SERVICE ITEM
+========================================= */
+
+.repair-service-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    min-height: 125px;
+
+    padding: 25px 30px;
+}
+
+
+/* Vertical Divider */
+
+.repair-service-item:nth-child(odd) {
+    border-right: 1px solid #cccccc;
+}
+
+
+/* Horizontal Divider */
+
+.repair-service-item:nth-child(-n+2)::after {
+    content: "";
+
+    position: absolute;
+
+    left: 30px;
+    right: 30px;
+    bottom: 0;
+
+    height: 1px;
+
+    background: #cccccc;
+}
+
+
+/* =========================================
+   CIRCULAR SERVICE ICONS
+========================================= */
+
+.repair-service-icon {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Orange Icon */
+
+.repair-service-icon.orange {
+    background: #fbefe3;
+
+    color: #df843b;
+}
+
+
+/* Purple Icon */
+
+.repair-service-icon.purple {
+    background: #f0e7fb;
+
+    color: #8142ce;
+}
+
+.repair-service-item:hover
+.repair-service-icon {
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   SERVICE TEXT
+========================================= */
+
+.repair-service-text h3 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(17px, 1.5vw, 24px);
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    color: #202020;
+
+    margin-bottom: 7px;
+}
+
+.repair-service-text p {
+    max-width: 240px;
+
+    font-size: clamp(12px, 0.95vw, 16px);
+
+    line-height: 1.55;
+
+    color: #777777;
+}
+
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1440px) {
+
+    .repair-card-wrapper {
+        margin-top: -115px;
+        margin-left: 28px;
+        margin-right: 20px;
+    }
+
+    .repair-content-card {
+        padding: 42px 35px;
+        border-radius: 25px;
+    }
+
+    .repair-orange-decoration {
+        height: 190px;
+    }
+
+    .repair-image-badge {
+        top: 25px;
+        left: 45px;
+
+        padding: 12px 22px;
+
+        font-size: 10px;
+    }
+
+    .repair-service-item {
+        padding: 20px 22px;
+        gap: 16px;
+
+        min-height: 110px;
+    }
+
+    .repair-service-icon {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+    }
+
+    .repair-service-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .repair-service-item:nth-child(-n+2)::after {
+        left: 22px;
+        right: 22px;
+    }
+
+    .repair-description {
+        margin-bottom: 25px;
+    }
+
+    .repair-button {
+        padding: 13px 22px;
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   SMALL LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .repair-services-container {
+        width: 92%;
+    }
+
+    .repair-background {
+        border-radius: 25px;
+    }
+
+    .repair-card-wrapper {
+        margin-top: -90px;
+        margin-left: 20px;
+        margin-right: 15px;
+    }
+
+    .repair-content-card {
+        padding: 32px 25px;
+    }
+
+    .repair-title {
+        font-size: 27px;
+    }
+
+    .repair-description {
+        font-size: 14px;
+    }
+
+    .repair-services-grid {
+        padding-top: 15px;
+        margin-left: 0;
+    }
+
+    .repair-service-item {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .repair-service-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+    }
+
+    .repair-service-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .repair-service-text h3 {
+        font-size: 18px;
+    }
+
+    .repair-service-text p {
+        font-size: 12px;
+    }
+
+    .repair-service-item:nth-child(-n+2)::after {
+        left: 15px;
+        right: 15px;
+    }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .repair-background {
+        aspect-ratio: auto;
+        height: 330px;
+    }
+
+    .repair-bottom-content {
+        grid-template-columns: 1fr;
+    }
+
+    .repair-card-wrapper {
+        width: 85%;
+        margin: -65px auto 0;
+    }
+
+    .repair-content-card {
+        padding: 35px;
+    }
+
+    .repair-title {
+        font-size: 32px;
+    }
+
+    .repair-description {
+        font-size: 16px;
+    }
+
+    .repair-services-grid {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .repair-service-item {
+        padding: 25px 20px;
+    }
+
+    .repair-service-icon {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .repair-services-section {
+        padding: 15px 0 40px;
+    }
+
+    .repair-services-container {
+        width: 92%;
+    }
+
+    .repair-background {
+        height: 250px;
+        border-radius: 20px;
+    }
+
+    .repair-image-badge {
+        top: 15px;
+        left: 15px;
+
+        font-size: 9px;
+        letter-spacing: 1px;
+
+        padding: 10px 15px;
+    }
+
+    .repair-card-wrapper {
+        width: 90%;
+        margin-top: -40px;
+    }
+
+    .repair-content-card {
+        padding: 28px 24px;
+        border-radius: 20px;
+    }
+
+    .repair-orange-decoration {
+        left: -10px;
+        width: 65px;
+        height: 150px;
+    }
+
+    .repair-title {
+        font-size: 27px;
+    }
+
+    .repair-description {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .repair-button {
+        padding: 12px 20px;
+        font-size: 12px;
+    }
+
+    .repair-services-grid {
+        grid-template-columns: 1fr;
+
+        padding-top: 0;
+        margin-top: 25px;
+    }
+
+    .repair-service-item {
+        min-height: auto;
+
+        padding: 20px 10px;
+
+        gap: 16px;
+    }
+
+    .repair-service-item:nth-child(odd) {
+        border-right: none;
+    }
+
+    .repair-service-item:nth-child(-n+2)::after {
+        display: none;
+    }
+
+    .repair-service-item:not(:last-child) {
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .repair-service-icon {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+    }
+
+    .repair-service-text h3 {
+        font-size: 19px;
+    }
+
+    .repair-service-text p {
+        font-size: 13px;
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   DYNAMIC SERVICES
+========================================= */
+
+.repair-services-grid {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.repair-service-item {
+    min-width: 0;
+}
+
+.repair-service-icon {
+    flex-shrink: 0;
+}
+
+.repair-service-text {
+    min-width: 0;
+}
+
+.repair-service-text h3,
+.repair-service-text p {
+    overflow-wrap: anywhere;
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+
+    .repair-services-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
