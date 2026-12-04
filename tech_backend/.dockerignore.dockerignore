@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+*.sql
+*.sql.gz
+*.log
+*.zip
+backups/
+scripts/
+.vscode/
+.idea/
+Dockerfile
+.dockerignore

@@ -1,0 +1,13 @@
+<?php
+
+header('Content-Type: application/json');
+
+echo json_encode([
+
+    'success' => true,
+
+    'application' => 'Corelane Backend',
+
+    'status' => 'running'
+
+]);
