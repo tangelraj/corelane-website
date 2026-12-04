@@ -1,18 +1,12 @@
 FROM php:8.4-apache
 
 # ==========================================
-# INSTALL PHP EXTENSIONS
+# INSTALL REQUIRED PHP EXTENSIONS
 # ==========================================
 
 RUN apt-get update \
-    && apt-get install -y \
-        libonig-dev \
-        ca-certificates \
-    && docker-php-ext-install \
-        pdo \
-        pdo_mysql \
-        mysqli \
-        mbstring \
+    && apt-get install -y libonig-dev ca-certificates \
+    && docker-php-ext-install pdo pdo_mysql mysqli mbstring \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -24,7 +18,7 @@ RUN a2enmod rewrite headers
 
 
 # ==========================================
-# PROJECT DIRECTORY
+# APPLICATION DIRECTORY
 # ==========================================
 
 WORKDIR /var/www/html
@@ -33,7 +27,7 @@ COPY . /var/www/html/
 
 
 # ==========================================
-# UPLOAD DIRECTORY
+# UPLOAD DIRECTORY PERMISSIONS
 # ==========================================
 
 RUN mkdir -p /var/www/html/uploads/settings \
@@ -51,6 +45,14 @@ RUN mkdir -p /var/lib/php/sessions \
 
 
 # ==========================================
+# SSL CERTIFICATE DIRECTORY
+# ==========================================
+
+RUN mkdir -p /var/www/html/certificates \
+    && chmod 755 /var/www/html/certificates
+
+
+# ==========================================
 # PHP CONFIGURATION
 # ==========================================
 
@@ -59,7 +61,7 @@ RUN printf "upload_max_filesize=5M\npost_max_size=10M\nmemory_limit=128M\ndispla
 
 
 # ==========================================
-# PROTECT PRIVATE DIRECTORIES
+# APACHE SECURITY CONFIGURATION
 # ==========================================
 
 RUN printf '<DirectoryMatch "^/var/www/html/(config|includes|admin/includes|scripts|database|certificates)(/|$)">\nRequire all denied\n</DirectoryMatch>\n<Directory "/var/www/html/uploads">\nOptions -Indexes -ExecCGI\nAllowOverride None\n<FilesMatch "(?i)\\.(php[0-9]*|phtml|phar)(\\.|$)">\nRequire all denied\n</FilesMatch>\n</Directory>\n' \
@@ -77,6 +79,17 @@ RUN sed -i 's/Listen 80/Listen 10000/' \
     /etc/apache2/sites-available/000-default.conf
 
 
+# ==========================================
+# STARTUP SCRIPT
+# ==========================================
+
+COPY scripts/start.sh /usr/local/bin/corelane-start.sh
+
+RUN sed -i 's/\r$//' /usr/local/bin/corelane-start.sh \
+    && chmod +x /usr/local/bin/corelane-start.sh
+
+
 EXPOSE 10000
 
-CMD ["apache2-foreground"]
+
+CMD ["/bin/sh", "/usr/local/bin/corelane-start.sh"]
