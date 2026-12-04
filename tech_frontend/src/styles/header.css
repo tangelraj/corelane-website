@@ -434,3 +434,44 @@ a.top-header-item:hover {
         gap: 0;
     }
 }
+
+/* ==========================================
+   FIX DUPLICATE GET A QUOTE BUTTON
+========================================== */
+
+/* Desktop view */
+
+.site-header .mobile-quote-btn {
+    display: none !important;
+}
+
+.site-header .header-quote-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+/* Mobile and tablet view */
+
+@media screen and (max-width: 991px) {
+
+    .site-header .header-quote-btn {
+        display: none !important;
+    }
+
+    .site-header .navigation-menu .mobile-quote-btn {
+        display: none !important;
+    }
+
+    .site-header .navigation-menu.active .mobile-quote-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+}
