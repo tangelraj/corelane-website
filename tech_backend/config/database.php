@@ -3,7 +3,15 @@
 
 /*
 |--------------------------------------------------------------------------
-| Corelane Secure Database Configuration
+| Corelane Database Configuration
+|--------------------------------------------------------------------------
+|
+| Local Development:
+| XAMPP MySQL
+|
+| Production:
+| Render + Aiven Cloud MySQL
+|
 |--------------------------------------------------------------------------
 */
 
@@ -15,8 +23,16 @@ class Database
     private string $username;
     private string $password;
 
+    private bool $isProduction;
+
+    private ?string $sslCa = null;
+
     private ?PDO $connection = null;
 
+
+    // ==========================================
+    // DATABASE CONFIGURATION
+    // ==========================================
 
     public function __construct()
     {
@@ -24,32 +40,46 @@ class Database
             trim(getenv("APP_ENV") ?: "local")
         );
 
+
         if (!in_array(
             $environment,
             ["local", "development", "production"],
             true
         )) {
+
             throw new RuntimeException(
                 "Invalid application environment."
             );
+
         }
 
-        $isProduction = $environment === "production";
+
+        $this->isProduction =
+            $environment === "production";
 
 
         // ======================================
-        // PRODUCTION CONFIGURATION
+        // REQUIRED PRODUCTION VARIABLES
         // ======================================
 
-        if ($isProduction) {
+        if ($this->isProduction) {
 
             $requiredVariables = [
+
                 "DB_HOST",
+
                 "DB_PORT",
+
                 "DB_NAME",
+
                 "DB_USER",
+
                 "DB_PASSWORD",
+
+                "DB_SSL_CA",
+
             ];
+
 
             foreach ($requiredVariables as $variable) {
 
@@ -79,20 +109,44 @@ class Database
         $this->host =
             getenv("DB_HOST") ?: "127.0.0.1";
 
+
         $this->port =
             getenv("DB_PORT") ?: "3306";
+
 
         $this->database =
             getenv("DB_NAME") ?: "corelane_db";
 
+
         $this->username =
             getenv("DB_USER") ?: "root";
 
+
         $password = getenv("DB_PASSWORD");
 
+
         $this->password = $password !== false
+
             ? $password
+
             : "";
+
+
+        // ======================================
+        // SSL CERTIFICATE CONFIGURATION
+        // ======================================
+
+        $sslCa = getenv("DB_SSL_CA");
+
+
+        if (
+            $sslCa !== false &&
+            trim($sslCa) !== ""
+        ) {
+
+            $this->sslCa = trim($sslCa);
+
+        }
 
 
         // ======================================
@@ -100,9 +154,13 @@ class Database
         // ======================================
 
         if (
+
             !ctype_digit($this->port) ||
+
             (int) $this->port < 1 ||
+
             (int) $this->port > 65535
+
         ) {
 
             throw new RuntimeException(
@@ -113,10 +171,11 @@ class Database
 
 
         // ======================================
-        // PRODUCTION SECURITY
+        // PRODUCTION CONFIGURATION VALIDATION
         // ======================================
 
-        if ($isProduction) {
+        if ($this->isProduction) {
+
 
             if (
                 strtolower(trim($this->username))
@@ -129,10 +188,43 @@ class Database
 
             }
 
+
             if (trim($this->password) === "") {
 
                 throw new RuntimeException(
                     "Database password is required in production."
+                );
+
+            }
+
+
+            if ($this->sslCa === null) {
+
+                throw new RuntimeException(
+                    "Database SSL certificate is required in production."
+                );
+
+            }
+
+        }
+
+
+        // ======================================
+        // CHECK SSL CERTIFICATE FILE
+        // ======================================
+
+        if ($this->sslCa !== null) {
+
+            if (
+
+                !is_file($this->sslCa) ||
+
+                !is_readable($this->sslCa)
+
+            ) {
+
+                throw new RuntimeException(
+                    "Database SSL certificate is unavailable."
                 );
 
             }
@@ -154,11 +246,63 @@ class Database
 
         }
 
+
+        // ======================================
+        // MYSQL CONNECTION STRING
+        // ======================================
+
         $dsn = "mysql:host={$this->host};"
+
              . "port={$this->port};"
+
              . "dbname={$this->database};"
+
              . "charset=utf8mb4";
 
+
+        // ======================================
+        // PDO CONNECTION OPTIONS
+        // ======================================
+
+        $options = [
+
+            PDO::ATTR_ERRMODE =>
+                PDO::ERRMODE_EXCEPTION,
+
+            PDO::ATTR_DEFAULT_FETCH_MODE =>
+                PDO::FETCH_ASSOC,
+
+            PDO::ATTR_EMULATE_PREPARES =>
+                false,
+
+            PDO::ATTR_PERSISTENT =>
+                false,
+
+            PDO::ATTR_TIMEOUT =>
+                15,
+
+        ];
+
+
+        // ======================================
+        // ENABLE MYSQL SSL CONNECTION
+        // ======================================
+
+        if ($this->sslCa !== null) {
+
+            $options[PDO::MYSQL_ATTR_SSL_CA] =
+                $this->sslCa;
+
+
+            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] =
+                true;
+
+        }
+
+
+        // ======================================
+        // CONNECT TO MYSQL
+        // ======================================
 
         try {
 
@@ -170,34 +314,32 @@ class Database
 
                 $this->password,
 
-                [
-
-                    PDO::ATTR_ERRMODE =>
-                        PDO::ERRMODE_EXCEPTION,
-
-                    PDO::ATTR_DEFAULT_FETCH_MODE =>
-                        PDO::FETCH_ASSOC,
-
-                    PDO::ATTR_EMULATE_PREPARES =>
-                        false,
-
-                    PDO::ATTR_PERSISTENT =>
-                        false,
-
-                ]
+                $options
 
             );
+
 
             return $this->connection;
 
+
         } catch (PDOException $exception) {
 
+
+            // Log error code without exposing credentials.
+
             error_log(
-                "Corelane database connection failed."
+
+                "Corelane database connection failed. Code: "
+
+                . $exception->getCode()
+
             );
 
+
             throw new RuntimeException(
+
                 "Unable to connect to the database."
+
             );
 
         }
