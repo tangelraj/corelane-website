@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 
 import ProductCard from "./ProductCard";
@@ -16,19 +15,14 @@ import "../styles/products.css";
 
 export default function Products() {
 
-
     // ======================================
-    // FETCH PRODUCTS API
+    // FETCH API
     // ======================================
 
     const {
-
         data,
-
         loading,
-
         error,
-
     } = useApi("products.php");
 
 
@@ -40,52 +34,18 @@ export default function Products() {
 
 
     // ======================================
-    // ACTIVE CATEGORIES
+    // DYNAMIC PRODUCT CATEGORIES
     // ======================================
 
     const categories = Array.isArray(data?.categories)
 
-        ? data.categories.filter(
-            category =>
+        ? data.categories
+
+            .filter(category =>
+
                 Number(category.is_active ?? 1) === 1
-        )
 
-        : [];
-
-
-    const activeCategoryIds = new Set(
-
-        categories.map(category =>
-            String(category.id)
-        )
-
-    );
-
-
-    // ======================================
-    // ACTIVE PRODUCTS
-    // ======================================
-
-    const products = Array.isArray(data?.products)
-
-        ? data.products
-
-            .filter(product => {
-
-                const isActive =
-                    Number(product.is_active ?? 1) === 1;
-
-                const categoryActive =
-
-                    product.category_id == null ||
-
-                    activeCategoryIds.has(
-                        String(product.category_id)
-                    );
-
-                return isActive && categoryActive;
-
-            })
+            )
 
             .sort((a, b) =>
 
@@ -98,43 +58,25 @@ export default function Products() {
 
             )
 
-            .map(product => ({
+            .map(category => ({
 
-                id: product.id,
+                id: category.id,
 
-                name: product.name,
+                name: category.name,
+
+                slug: category.slug,
 
                 description:
-                    product.short_description ||
-                    product.description ||
-                    "",
+                    category.description || "",
 
                 image: getImageUrl(
-                    product.image,
+                    category.image,
                     ""
                 ),
 
-                buttonText:
-                    product.button_text ?? "Enquire Now",
+                buttonText: "Enquire Now",
 
-                buttonLink:
-                    product.button_link ?? "#contact",
-
-                categoryId: product.category_id,
-
-                categoryName: product.category_name,
-
-                slug: product.slug,
-
-                brand: product.brand,
-
-                modelNumber: product.model_number,
-
-                specifications: product.specifications,
-
-                price: product.price,
-
-                badgeText: product.badge_text,
+                buttonLink: "#contact",
 
             }))
 
@@ -149,7 +91,10 @@ export default function Products() {
 
         if (error) {
 
-            console.error("Products API:", error);
+            console.error(
+                "Products API:",
+                error
+            );
 
         }
 
@@ -169,11 +114,11 @@ export default function Products() {
                 id="products"
             >
 
-                <div className="container">
+                <div className="container products-container">
 
                     <p className="products-loading">
 
-                        Loading products...
+                        Loading product categories...
 
                     </p>
 
@@ -199,7 +144,7 @@ export default function Products() {
                 id="products"
             >
 
-                <div className="container">
+                <div className="container products-container">
 
                     <p className="products-empty">
 
@@ -222,7 +167,7 @@ export default function Products() {
 
     if (
         !section ||
-        Number(section.is_active ?? 1) === 0
+        Number(section.is_active ?? 1) !== 1
     ) {
 
         return null;
@@ -231,7 +176,7 @@ export default function Products() {
 
 
     // ======================================
-    // PRODUCTS DESIGN
+    // PRODUCTS SECTION DESIGN
     // ======================================
 
     return (
@@ -244,9 +189,12 @@ export default function Products() {
             <div className="container products-container">
 
 
-                {/* Section Heading */}
+                {/* SECTION HEADING */}
 
                 <div className="products-heading">
+
+
+                    {/* BADGE */}
 
                     {section.badge_text && (
 
@@ -258,6 +206,8 @@ export default function Products() {
 
                     )}
 
+
+                    {/* TITLE */}
 
                     <h2 className="products-title">
 
@@ -282,6 +232,8 @@ export default function Products() {
                     </h2>
 
 
+                    {/* DESCRIPTION */}
+
                     {section.description && (
 
                         <p className="products-subtitle">
@@ -295,19 +247,19 @@ export default function Products() {
                 </div>
 
 
-                {/* Product Grid */}
+                {/* DYNAMIC CATEGORY GRID */}
 
-                {products.length > 0 ? (
+                {categories.length > 0 ? (
 
                     <div className="products-grid">
 
-                        {products.map(product => (
+                        {categories.map(category => (
 
                             <ProductCard
 
-                                key={product.id}
+                                key={category.id}
 
-                                product={product}
+                                product={category}
 
                             />
 
@@ -319,7 +271,7 @@ export default function Products() {
 
                     <div className="products-empty">
 
-                        No products are currently available.
+                        No product categories are currently available.
 
                     </div>
 

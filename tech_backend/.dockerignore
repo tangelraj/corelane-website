@@ -12,3 +12,11 @@ scripts/
 .idea/
 Dockerfile
 .dockerignore
+.git
+.gitignore
+.env
+.env.*
+certificates/
+corelane_db.sql
+api copy/
+*.log

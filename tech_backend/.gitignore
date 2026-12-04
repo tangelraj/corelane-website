@@ -23,3 +23,26 @@ uploads/*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Database backups
+database_backup/
+**/corelane_db.sql
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Certificates
+**/certificates/
+*.pem
+
+# Node modules
+node_modules/
+
+# Build files
+dist/
+
+# Duplicate folders
+tech_backend/api copy/
+test_database.php
