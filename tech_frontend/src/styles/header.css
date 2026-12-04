@@ -365,3 +365,72 @@ a.top-header-item:hover {
         font-size: 9px;
     }
 }
+
+
+/* =========================================
+   HEADER ALIGNMENT CORRECTION
+========================================= */
+
+.site-header {
+    width: 100%;
+    background: #ffffff;
+}
+
+.top-header-inner,
+.navbar {
+    width: calc(100% - var(--container-padding) * 2);
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+.navbar {
+    min-height: 80px;
+    justify-content: space-between;
+}
+
+.navigation-menu {
+    align-items: center;
+    gap: 28px;
+}
+
+.header-actions {
+    flex-shrink: 0;
+}
+
+@media (min-width: 901px) {
+    .mobile-quote-btn,
+    .header-quote-btn.mobile-quote-btn,
+    .mobile-menu-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .navigation-menu {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        min-height: 72px;
+    }
+
+    .header-actions .header-quote-btn {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .navigation-menu .mobile-quote-btn {
+        display: inline-flex;
+        justify-content: center;
+    }
+
+    .navigation-menu {
+        align-items: stretch;
+        gap: 0;
+    }
+}
